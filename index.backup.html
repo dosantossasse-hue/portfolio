@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SASSE Do-Santos | Pentester & Red Teamer</title>
+  
+  <meta name="description" content="SASSE Do-Santos — Pentester spécialisé en sécurité offensive et test d'intrusion Web. Audits réels, labs VulnHub, portfolio Red Team basé au Bénin.">
+  <meta property="og:title" content="SASSE Do-Santos | Pentester & Red Teamer">
+  <meta property="og:description" content="Pentester spécialisé en sécurité offensive et test d'intrusion Web. Audits de sécurité réels, exploitation de machines VulnHub, expertise Red Team.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://portfolio-nine-phi-16.vercel.app">
+  <meta property="og:image" content="https://portfolio-nine-phi-16.vercel.app/preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SASSE Do-Santos | Pentester & Red Teamer">
+  <meta name="twitter:description" content="Pentester spécialisé en sécurité offensive et test d'intrusion Web, basé au Bénin.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ==========================================================================
+       CSS Variables & Theme Setup (Red Team Premium)
+       ========================================================================== */
+    :root {
+      /* Colors */
+      --bg-dark: #0a0a0f;
+      --bg-light: #12121a;
+      --panel-bg: rgba(18, 18, 26, 0.6);
+      
+      --red-primary: #ff3b3b;
+      --red-glow: rgba(255, 59, 59, 0.25);
+      --red-dim: rgba(255, 59, 59, 0.1);
+      
+      --cyan-accent: #22d3ee;
+      --cyan-glow: rgba(34, 211, 238, 0.25);
+      --cyan-dim: rgba(34, 211, 238, 0.1);
+      
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dark: #64748b;
+      
+      --border-color: rgba(255, 255, 255, 0.08);
+      
+      /* Typography */
+      --font-text: 'Inter', system-ui, sans-serif;
+      --font-code: 'JetBrains Mono', monospace;
+      
+      /* Transitions */
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    /* ==========================================================================
+       Global Styles & Reset
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+    }
+    
+    /* Canvas Background */
+    #networkCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    
+    a {
+      color: var(--text-main);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    
+    .highlight-red { color: var(--red-primary); }
+    .highlight-cyan { color: var(--cyan-accent); }
+    
+    /* ==========================================================================
+       Glassmorphism & Components
+       ========================================================================== */
+    .glass-card {
+      background: var(--panel-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .glass-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(34, 211, 238, 0.3);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), 0 0 20px var(--cyan-glow);
+    }
+    
+    .glass-card.red-hover:hover {
+      border-color: rgba(255, 59, 59, 0.3);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), 0 0 20px var(--red-glow);
+    }
+    
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.8rem 1.75rem;
+      border-radius: 8px;
+      font-family: var(--font-code);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1px solid transparent;
+    }
+    
+    .btn-primary {
+      background: var(--red-primary);
+      color: #fff;
+      box-shadow: 0 0 20px var(--red-glow);
+    }
+    
+    .btn-primary:hover {
+      background: transparent;
+      border-color: var(--red-primary);
+      color: var(--red-primary);
+      box-shadow: 0 0 30px var(--red-glow);
+    }
+    
+    .btn-secondary {
+      background: transparent;
+      border-color: var(--border-color);
+      color: var(--text-main);
+    }
+    
+    .btn-secondary:hover {
+      border-color: var(--cyan-accent);
+      color: var(--cyan-accent);
+      background: var(--cyan-dim);
+    }
+    
+    /* Section Headers */
+    .section {
+      padding: 7rem 0;
+    }
+    
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+    
+    .section-num {
+      font-family: var(--font-code);
+      font-size: 1.25rem;
+      color: var(--red-primary);
+      font-weight: 700;
+    }
+    
+    .section-title {
+      font-size: 2.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--border-color), transparent);
+    }
+    
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-family: var(--font-code);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+    
+    .badge-outline {
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+    }
+    
+    .badge-red {
+      background: var(--red-dim);
+      border: 1px solid rgba(255, 59, 59, 0.3);
+      color: var(--red-primary);
+    }
+    
+    .badge-cyan {
+      background: var(--cyan-dim);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      color: var(--cyan-accent);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    /* ==========================================================================
+       Navigation
+       ========================================================================== */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      height: 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 4rem;
+      background: rgba(10, 10, 15, 0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      z-index: 1000;
+      transition: var(--transition);
+    }
+    
+    .nav-brand {
+      font-family: var(--font-code);
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+    
+    .nav-brand .root { color: var(--red-primary); }
+    .nav-brand .domain { color: var(--text-main); }
+    
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    
+    .nav-links a {
+      font-family: var(--font-code);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+    }
+    
+    .nav-links a:hover {
+      color: var(--cyan-accent);
+    }
+    
+    /* ==========================================================================
+       1. Hero Section
+       ========================================================================== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 80px;
+    }
+    
+    .hero-content {
+      width: 100%;
+      max-width: 900px;
+    }
+    
+    .hero-tagline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .hero-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--red-primary);
+      box-shadow: 0 0 10px var(--red-primary);
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 59, 59, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(255, 59, 59, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 59, 59, 0); }
+    }
+    
+    .hero-title {
+      font-size: clamp(3.5rem, 8vw, 6rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.03em;
+    }
+    
+    .hero-subtitle {
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      color: var(--text-muted);
+      max-width: 700px;
+      margin-bottom: 3rem;
+      line-height: 1.8;
+    }
+    
+    /* Terminal */
+    .terminal {
+      width: 100%;
+      max-width: 700px;
+      background: #000;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      margin-bottom: 3rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+    }
+    
+    .term-header {
+      background: #1a1b26;
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    
+    .term-dots {
+      display: flex;
+      gap: 6px;
+    }
+    
+    .term-dot {
+      width: 12px; height: 12px; border-radius: 50%;
+    }
+    .term-dot.r { background: #ff5f56; }
+    .term-dot.y { background: #ffbd2e; }
+    .term-dot.g { background: #27c93f; }
+    
+    .term-title {
+      flex: 1;
+      text-align: center;
+      font-family: var(--font-code);
+      font-size: 0.8rem;
+      color: var(--text-dark);
+    }
+    
+    .term-body {
+      padding: 1.5rem;
+      font-family: var(--font-code);
+      font-size: 0.9rem;
+      min-height: 220px;
+      line-height: 1.7;
+    }
+    
+    .t-line { display: block; margin-bottom: 4px; }
+    .t-prompt { color: var(--red-primary); }
+    .t-cmd { color: var(--text-main); }
+    .t-out { color: var(--text-muted); }
+    .t-hl { color: var(--cyan-accent); }
+    
+    .t-cursor {
+      display: inline-block;
+      width: 8px;
+      height: 16px;
+      background: var(--cyan-accent);
+      vertical-align: middle;
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+    
+    .hero-actions {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    
+    /* ==========================================================================
+       2. About Section
+       ========================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    
+    .about-text p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+    
+    .about-text strong {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    
+    .stat-card {
+      padding: 2rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    
+    .stat-val {
+      font-family: var(--font-code);
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--cyan-accent);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    
+    .stat-label {
+      font-family: var(--font-code);
+      font-size: 0.75rem;
+      color: var(--text-dark);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    
+    /* ==========================================================================
+       3. Real Pentests Section
+       ========================================================================== */
+    .pentest-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+    
+    .pentest-card {
+      padding: 2.5rem;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    
+    .pt-header {
+      margin-bottom: 1.5rem;
+    }
+    
+    .pt-title {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .pt-subtitle {
+      font-family: var(--font-code);
+      color: var(--text-dark);
+      font-size: 0.9rem;
+    }
+    
+    .pt-desc {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      font-size: 1.05rem;
+    }
+    
+    .pt-vulns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    
+    .pt-metrics {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 2rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    
+    .metric {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      padding-bottom: 1rem;
+    }
+    .metric:last-child { border-bottom: none; padding-bottom: 0; }
+    
+    .metric-label {
+      font-family: var(--font-code);
+      font-size: 0.85rem;
+      color: var(--text-dark);
+    }
+    
+    .metric-val {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+    
+    .crit-high { color: var(--red-primary); }
+    .crit-med { color: #ffbd2e; }
+    
+    /* ==========================================================================
+       4. Featured Project Section
+       ========================================================================== */
+    .project-card {
+      padding: 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    
+    .proj-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    
+    .proj-title {
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .proj-type {
+      font-family: var(--font-code);
+      color: var(--red-primary);
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    
+    .proj-desc {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 800px;
+    }
+    
+    .proj-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    
+    .stack-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 6px;
+      font-family: var(--font-code);
+      font-size: 0.85rem;
+    }
+    
+    .stack-item svg { width: 16px; height: 16px; color: var(--cyan-accent); }
+    
+    /* ==========================================================================
+       5. Arsenal Section
+       ========================================================================== */
+    .arsenal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    
+    .arsenal-card {
+      padding: 2rem;
+    }
+    
+    .arsenal-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      color: var(--cyan-accent);
+    }
+    
+    .arsenal-title {
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .arsenal-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    
+    /* ==========================================================================
+       6. Labs & CTF Section
+       ========================================================================== */
+    .labs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 2rem;
+    }
+    
+    .lab-card {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .lab-header {
+      padding: 1.5rem;
+      background: rgba(0, 0, 0, 0.4);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .lab-title {
+      font-family: var(--font-code);
+      font-size: 1.1rem;
+    }
+    
+    .lab-body {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .lab-source {
+      font-family: var(--font-code);
+      font-size: 0.75rem;
+      color: var(--text-dark);
+      margin-bottom: 1rem;
+    }
+    
+    .lab-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+      flex: 1;
+    }
+    
+    .lab-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    
+    .lab-steps li {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .lab-steps li::before {
+      content: '>';
+      font-family: var(--font-code);
+      color: var(--red-primary);
+    }
+    
+    /* ==========================================================================
+       7. Certifications
+       ========================================================================== */
+    .certs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    
+    .cert-card {
+      padding: 3rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 2rem;
+    }
+    
+    .cert-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--cyan-dim);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cyan-accent);
+      flex-shrink: 0;
+    }
+    
+    .cert-title {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .cert-issuer {
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+    
+    .cert-meta {
+      font-family: var(--font-code);
+      font-size: 0.85rem;
+      color: var(--text-dark);
+    }
+    
+    /* ==========================================================================
+       8. Contact Section
+       ========================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+    
+    .contact-info {
+      padding: 3rem;
+    }
+    
+    .contact-subtitle {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .contact-info p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      margin-bottom: 3rem;
+    }
+    
+    .social-links {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    
+    .social-link {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.5rem;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+    }
+    
+    .social-link:hover {
+      border-color: var(--cyan-accent);
+      background: var(--cyan-dim);
+    }
+    
+    .social-icon {
+      color: var(--cyan-accent);
+    }
+    
+    .social-text {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .social-label {
+      font-family: var(--font-code);
+      font-size: 0.75rem;
+      color: var(--text-dark);
+    }
+    
+    .social-value {
+      font-weight: 500;
+    }
+    
+    /* Form */
+    .contact-form {
+      padding: 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    
+    .form-group label {
+      font-family: var(--font-code);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    
+    .form-group input,
+    .form-group textarea {
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1rem;
+      color: var(--text-main);
+      font-family: var(--font-text);
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+    
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--red-primary);
+      background: rgba(0, 0, 0, 0.6);
+      box-shadow: 0 0 15px var(--red-dim);
+    }
+    
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+    
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 3rem 0;
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-light);
+      font-family: var(--font-code);
+      font-size: 0.85rem;
+      color: var(--text-dark);
+    }
+    
+    /* ==========================================================================
+       Responsive & Mobile Optimization
+       ========================================================================== */
+    
+    /* Navigation Menu Toggle */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 24px;
+      height: 18px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      z-index: 1100;
+    }
+
+    .nav-toggle .bar {
+      width: 100%;
+      height: 2px;
+      background-color: var(--text-main);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Animation Burger Open */
+    .nav-toggle.open .bar:nth-child(1) {
+      transform: translateY(8px) rotate(45deg);
+    }
+    .nav-toggle.open .bar:nth-child(2) {
+      opacity: 0;
+    }
+    .nav-toggle.open .bar:nth-child(3) {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+
+    /* Screen Breakpoints */
+    @media (max-width: 992px) {
+      nav { 
+        padding: 0 2rem; 
+      }
+      
+      .nav-toggle {
+        display: flex;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 280px;
+        height: 100vh;
+        background: rgba(10, 10, 15, 0.98);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+        border-left: 1px solid var(--border-color);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2.5rem;
+        transform: translateX(100%);
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 1050;
+      }
+
+      .nav-links.active {
+        transform: translateX(0);
+      }
+
+      .nav-links a {
+        font-size: 1.1rem;
+        width: 100%;
+        text-align: center;
+        padding: 0.5rem 0;
+      }
+
+      .nav-links .btn {
+        width: 80%;
+        justify-content: center;
+      }
+
+      .about-grid, .contact-grid, .certs-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .pentest-card {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding: 2rem;
+      }
+
+      .labs-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      }
+
+      .arsenal-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 1.5rem;
+      }
+
+      .section {
+        padding: 5rem 0;
+      }
+
+      .section-header {
+        margin-bottom: 2.5rem;
+      }
+
+      .section-title {
+        font-size: 1.75rem;
+      }
+
+      .about-text, .stat-card, .cert-card, .contact-info, .contact-form {
+        padding: 2rem !important;
+      }
+
+      .hero-title {
+        font-size: clamp(2.5rem, 9vw, 4.5rem);
+      }
+    }
+
+    @media (max-width: 576px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .stat-card {
+        padding: 1.5rem !important;
+      }
+
+      .about-text, .cert-card, .contact-info, .contact-form {
+        padding: 1.5rem !important;
+      }
+
+      .pentest-card {
+        padding: 1.5rem !important;
+      }
+
+      .pt-metrics {
+        padding: 1.25rem;
+      }
+
+      .terminal {
+        margin-bottom: 2rem;
+      }
+
+      .term-body {
+        padding: 1rem;
+        font-size: 0.8rem;
+        min-height: 180px;
+      }
+
+      .hero-actions {
+        gap: 1rem;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Canvas Background -->
+  <canvas id="networkCanvas"></canvas>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <a href="#" class="nav-brand">
+      <span class="root">root@</span><span class="domain">sasse-dosantos</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle Navigation">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+    <div class="nav-links">
+      <a href="#about">À propos</a>
+      <a href="#pentests">Pentests</a>
+      <a href="#arsenal">Arsenal</a>
+      <a href="#labs">Labs</a>
+      <a href="#contact" class="btn btn-secondary" style="padding: 0.5rem 1rem;">Initier_Connexion</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- 1. Hero Section -->
+    <section class="hero container">
+      <div class="hero-content reveal">
+        <div class="hero-tagline badge badge-outline">
+          <span class="hero-dot"></span>
+          OFFENSIVE SECURITY EXPERT // RED TEAM
+        </div>
+        
+        <h1 class="hero-title">
+          <span style="color: #ffffff;">SASSE Do-Santos</span>
+        </h1>
+        
+        <p class="hero-subtitle">
+          Spécialiste en cybersécurité offensive et exploitation des vulnérabilités. J'identifie les failles critiques avant qu'elles ne soient exploitées, avec une expertise pointue en <span class="highlight-cyan">Pentest Web et Sécurité Applicative</span>.
+        </p>
+        
+        <div class="terminal">
+          <div class="term-header">
+            <div class="term-dots">
+              <div class="term-dot r"></div>
+              <div class="term-dot y"></div>
+              <div class="term-dot g"></div>
+            </div>
+            <div class="term-title">bash — root@sasse-dosantos</div>
+          </div>
+          <div class="term-body" id="term-body">
+            <!-- Terminal content generated by JS -->
+          </div>
+        </div>
+        
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            Me contacter
+          </a>
+          <a href="CV_SASSE_Do-Santos.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Télécharger CV
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. About Section -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-num">01</span>
+          <h2 class="section-title">Analyse Profil</h2>
+          <div class="section-line"></div>
+        </div>
+        
+        <div class="about-grid">
+          <div class="about-text glass-card" style="padding: 3rem;">
+            <p>Expert en cybersécurité spécialisé dans le <span class="highlight-cyan">test d'intrusion Web et l'infrastructure</span>. Mon approche est purement offensive et méthodique : reconnaissance avancée, exploitation chirurgicale, persistance et remédiation claire.</p>
+            <p>J'évolue quotidiennement dans des environnements complexes, qu'il s'agisse de concevoir des architectures sécurisées ou de compromettre des systèmes robustes (VulnHub, engagements réels) afin d'en éprouver la résilience.</p>
+            <p>Mes outils de prédilection incluent <strong>Burp Suite</strong> pour l'analyse applicative, <strong>Metasploit</strong> pour le développement d'exploits, et <strong>Python/Bash</strong> pour l'automatisation de scripts d'attaque personnalisés.</p>
+            <p>Mon objectif : apporter une véritable <span class="highlight-red">vision Red Team</span> aux organisations pour anticiper les menaces réelles et sécuriser leurs actifs critiques.</p>
+          </div>
+          
+          <div class="stats-grid">
+            <div class="stat-card glass-card red-hover reveal">
+              <h3 class="stat-val">10+</h3>
+              <p class="stat-label">Machines Compromises</p>
+            </div>
+            <div class="stat-card glass-card red-hover reveal" style="transition-delay: 100ms;">
+              <h3 class="stat-val highlight-red">Web</h3>
+              <p class="stat-label">Spécialité Offensive</p>
+            </div>
+            <div class="stat-card glass-card red-hover reveal" style="transition-delay: 200ms;">
+              <h3 class="stat-val">3</h3>
+              <p class="stat-label">Pentests Réels</p>
+            </div>
+            <div class="stat-card glass-card red-hover reveal" style="transition-delay: 300ms;">
+              <h3 class="stat-val highlight-red">Python</h3>
+              <p class="stat-label">Langage Principal</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Real Pentests Section -->
+    <section id="pentests" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-num">02</span>
+          <h2 class="section-title">Pentests Réels & Audits</h2>
+          <div class="section-line"></div>
+        </div>
+        
+        <div class="pentest-grid">
+          <!-- PharmaGuard -->
+          <div class="pentest-card glass-card red-hover reveal">
+            <div class="pt-info">
+              <div class="pt-header">
+                <h3 class="pt-title">PharmaGuard</h3>
+                <span class="pt-subtitle">Application web de gestion pharmaceutique</span>
+              </div>
+              <p class="pt-desc">Audit de sécurité complet sur une application de gestion pharmaceutique de type Grey Box.</p>
+              <div class="pt-vulns">
+                <span class="badge badge-red">Injection SQL (SQLi)</span>
+                <span class="badge badge-red">IDOR</span>
+                <span class="badge badge-cyan">Broken Authentication</span>
+              </div>
+            </div>
+            <div class="pt-metrics">
+              <div class="metric">
+                <span class="metric-label">Vulnérabilités</span>
+                <span class="metric-val">6 Trouvées</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">Criticité Max</span>
+                <span class="metric-val crit-high">CRITIQUE (9.4)</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">Impact</span>
+                <span class="metric-val" style="font-size: 0.95rem;">Compromission de la base de données patients et élévation de privilèges.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lockcode -->
+          <div class="pentest-card glass-card red-hover reveal">
+            <div class="pt-info">
+              <div class="pt-header">
+                <h3 class="pt-title">Lockcode</h3>
+                <span class="pt-subtitle">Plateforme Web</span>
+              </div>
+              <p class="pt-desc">Test d'intrusion ciblé sur le formulaire d'authentification de l'espace administrateur, réalisé avec autorisation.</p>
+              <div class="pt-vulns">
+                <span class="badge badge-red">No Rate Limiting</span>
+                <span class="badge badge-red">No Account Lockout</span>
+                <span class="badge badge-cyan">Brute Force Exposure</span>
+              </div>
+            </div>
+            <div class="pt-metrics">
+              <div class="metric">
+                <span class="metric-label">Vulnérabilités</span>
+                <span class="metric-val">1 Trouvée</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">Criticité Max</span>
+                <span class="metric-val crit-med">MOYENNE (6.5)</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">Impact</span>
+                <span class="metric-val" style="font-size: 0.95rem;">Risque de compromission du compte admin par attaque par force brute si mot de passe faible.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Plateforme SaaS -->
+          <div class="pentest-card glass-card red-hover reveal">
+            <div class="pt-info">
+              <div class="pt-header">
+                <h3 class="pt-title">Plateforme SaaS (Anonymisée)</h3>
+                <span class="pt-subtitle">Application SaaS, secteur tech</span>
+              </div>
+              <p class="pt-desc">Audit de sécurité complet de type Black Box sur une plateforme SaaS. Découverte de fuites d'informations sur l'infrastructure et de défauts de configuration web.</p>
+              <div class="pt-vulns">
+                <span class="badge badge-red">Exposed Cloudinary URLs</span>
+                <span class="badge badge-red">JS Chunks Leak</span>
+                <span class="badge badge-red">MongoDB Info Leak</span>
+                <span class="badge badge-cyan">Unsafe CSP</span>
+              </div>
+            </div>
+            <div class="pt-metrics">
+              <div class="metric">
+                <span class="metric-label">Vulnérabilités</span>
+                <span class="metric-val">7 Trouvées</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">Criticité Max</span>
+                <span class="metric-val crit-med">MOYENNE</span>
+              </div>
+              <div class="metric">
+                <span class="metric-label">Impact</span>
+                <span class="metric-val" style="font-size: 0.95rem;">Exposition d'informations sensibles sur l'architecture et l'infrastructure backend, facilitant une attaque ciblée ultérieure.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Arsenal Section -->
+    <section id="arsenal" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-num">03</span>
+          <h2 class="section-title">Arsenal Technique</h2>
+          <div class="section-line"></div>
+        </div>
+        
+        <div class="arsenal-grid">
+          <div class="arsenal-card glass-card reveal">
+            <div class="arsenal-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </div>
+            <h3 class="arsenal-title">Reconnaissance</h3>
+            <div class="arsenal-tags">
+              <span class="badge badge-outline">Nmap</span>
+              <span class="badge badge-outline">Gobuster</span>
+              <span class="badge badge-outline">WPScan</span>
+            </div>
+          </div>
+
+          <div class="arsenal-card glass-card reveal">
+            <div class="arsenal-icon" style="color: var(--red-primary);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><line x1="10" y1="9" x2="8" y2="9"></line></svg>
+            </div>
+            <h3 class="arsenal-title">Exploitation</h3>
+            <div class="arsenal-tags">
+              <span class="badge badge-red">Metasploit</span>
+              <span class="badge badge-red">SQLmap</span>
+              <span class="badge badge-red">Hydra</span>
+            </div>
+          </div>
+
+          <div class="arsenal-card glass-card reveal">
+            <div class="arsenal-icon" style="color: var(--red-primary);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+            </div>
+            <h3 class="arsenal-title">Pentest Web</h3>
+            <div class="arsenal-tags">
+              <span class="badge badge-red">Burp Suite</span>
+              <span class="badge badge-red">Zaproxy</span>
+            </div>
+          </div>
+
+          <div class="arsenal-card glass-card reveal">
+            <div class="arsenal-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+            </div>
+            <h3 class="arsenal-title">Analyse Réseau</h3>
+            <div class="arsenal-tags">
+              <span class="badge badge-cyan">Wireshark</span>
+            </div>
+          </div>
+
+          <div class="arsenal-card glass-card reveal">
+            <div class="arsenal-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+            </div>
+            <h3 class="arsenal-title">Systèmes & OS</h3>
+            <div class="arsenal-tags">
+              <span class="badge badge-outline">Kali Linux</span>
+              <span class="badge badge-outline">Windows Server</span>
+            </div>
+          </div>
+
+          <div class="arsenal-card glass-card reveal">
+            <div class="arsenal-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+            </div>
+            <h3 class="arsenal-title">Langages</h3>
+            <div class="arsenal-tags">
+              <span class="badge badge-cyan">Python</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Labs & CTF Section -->
+    <section id="labs" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-num">04</span>
+          <h2 class="section-title">Labs & CTF</h2>
+          <div class="section-line"></div>
+        </div>
+        
+        <div class="labs-grid">
+          <!-- Mr. Robot -->
+          <div class="lab-card glass-card reveal">
+            <div class="lab-header">
+              <h3 class="lab-title highlight-red">Mr. Robot</h3>
+              <span class="badge badge-cyan">✓ ROOTED</span>
+            </div>
+            <div class="lab-body">
+              <div class="lab-source">SOURCE // VULNHUB</div>
+              <p class="lab-desc">Machine inspirée de la série Mr. Robot. Exploitation via WordPress vulnérable, brute-force, élévation de privilèges Linux.</p>
+              <ul class="lab-steps">
+                <li>Reconnaissance Nmap + Gobuster</li>
+                <li>Exploitation WPScan / shell upload</li>
+                <li>Privilege escalation — SUID root</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- DC-1 -->
+          <div class="lab-card glass-card reveal">
+            <div class="lab-header">
+              <h3 class="lab-title highlight-red">DC-1</h3>
+              <span class="badge badge-cyan">✓ ROOTED</span>
+            </div>
+            <div class="lab-body">
+              <div class="lab-source">SOURCE // VULNHUB</div>
+              <p class="lab-desc">Machine Drupal vulnérable. Exploitation d'une CVE connue, récupération de credentials, privesc via SUID.</p>
+              <ul class="lab-steps">
+                <li>Enumération web + détection Drupal</li>
+                <li>Metasploit — RCE Drupalgeddon</li>
+                <li>Privilege escalation — find/SUID</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- DC-2 -->
+          <div class="lab-card glass-card reveal">
+            <div class="lab-header">
+              <h3 class="lab-title highlight-red">DC-2</h3>
+              <span class="badge badge-cyan">✓ ROOTED</span>
+            </div>
+            <div class="lab-body">
+              <div class="lab-source">SOURCE // VULNHUB</div>
+              <p class="lab-desc">Machine orientée WordPress avec flags cachés, contournement de RBASH et exploitation de configuration.</p>
+              <ul class="lab-steps">
+                <li>Enumération Cewl + Brute-force</li>
+                <li>Contournement de Shell Restreint (RBASH)</li>
+                <li>Privilege escalation via Git SUID</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Kioptrix 1 -->
+          <div class="lab-card glass-card reveal">
+            <div class="lab-header">
+              <h3 class="lab-title highlight-red">Kioptrix Level 1</h3>
+              <span class="badge badge-cyan">✓ ROOTED</span>
+            </div>
+            <div class="lab-body">
+              <div class="lab-source">SOURCE // VULNHUB</div>
+              <p class="lab-desc">Machine classique pour la maîtrise des bases. Exploitation de vulnérabilités SMB et Samba (Trans2open).</p>
+              <ul class="lab-steps">
+                <li>Enumération Nmap + SMBClient</li>
+                <li>Exploitation Samba Trans2open</li>
+                <li>Obtention d'un shell root direct</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Kioptrix 2 -->
+          <div class="lab-card glass-card reveal">
+            <div class="lab-header">
+              <h3 class="lab-title highlight-red">Kioptrix Level 2</h3>
+              <span class="badge badge-cyan">✓ ROOTED</span>
+            </div>
+            <div class="lab-body">
+              <div class="lab-source">SOURCE // VULNHUB</div>
+              <p class="lab-desc">Focus sur les injections SQL et la compromission d'applications Web avec élévation de privilèges Linux.</p>
+              <ul class="lab-steps">
+                <li>Bypass d'authentification par SQLi</li>
+                <li>Exécution de commandes via panel</li>
+                <li>Privilege escalation (CVE Kernel)</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- DC-3 -->
+          <div class="lab-card glass-card reveal">
+            <div class="lab-header">
+              <h3 class="lab-title highlight-red">DC-3</h3>
+              <span class="badge badge-cyan">✓ ROOTED</span>
+            </div>
+            <div class="lab-body">
+              <div class="lab-source">SOURCE // VULNHUB</div>
+              <p class="lab-desc">Machine exploitant Joomla. Découverte de vulnérabilités SQLi, cracking de hash et privesc OS complexe.</p>
+              <ul class="lab-steps">
+                <li>Découverte Joomla + SQLmap</li>
+                <li>Cassage de hash (John the Ripper)</li>
+                <li>Privilege escalation (Kernel Exploit)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Certifications -->
+    <section id="certifications" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-num">05</span>
+          <h2 class="section-title">Validation Acquis</h2>
+          <div class="section-line"></div>
+        </div>
+        
+        <div class="certs-grid">
+          <div class="cert-card glass-card reveal" style="border-color: rgba(34, 211, 238, 0.3);">
+            <div class="cert-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path></svg>
+            </div>
+            <div>
+              <h3 class="cert-title">Certificat de fin de formation Pentesting</h3>
+              <p class="cert-issuer">ED (Abidjan) — Kambou Rodolphe</p>
+              <p class="cert-meta">Délivré : 22/02/2026 // <span class="highlight-cyan">OBTENU</span></p>
+            </div>
+          </div>
+
+          <div class="cert-card glass-card reveal" style="border-color: rgba(255, 59, 59, 0.3);">
+            <div class="cert-icon" style="background: var(--red-dim); color: var(--red-primary);">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path></svg>
+            </div>
+            <div>
+              <h3 class="cert-title">PortSwigger Web Security Academy</h3>
+              <p class="cert-issuer">Formation autonome — Injections SQL, XSS, Contrôle d'accès</p>
+              <p class="cert-meta">Statut : <span class="highlight-red">EN COURS</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Contact Section -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-num">06</span>
+          <h2 class="section-title">Initier_Connexion</h2>
+          <div class="section-line"></div>
+        </div>
+        
+        <div class="contact-grid">
+          <div class="contact-info glass-card reveal">
+            <h3 class="contact-subtitle">Prêt à sécuriser votre SI ?</h3>
+            <p>Mon terminal est ouvert. Que ce soit pour intégrer votre Red Team, mener une mission d'audit, ou concevoir une architecture résiliente, contactez-moi.</p>
+            
+            <div class="social-links">
+              <a href="mailto:dosantossasse@gmail.com" class="social-link">
+                <svg class="social-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                <div class="social-text">
+                  <span class="social-label">Email</span>
+                  <span class="social-value">dosantossasse@gmail.com</span>
+                </div>
+              </a>
+              
+              <a href="https://www.linkedin.com/in/do-santos-sasse-611a8a3b5/" target="_blank" rel="noopener noreferrer" class="social-link">
+                <svg class="social-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                <div class="social-text">
+                  <span class="social-label">LinkedIn</span>
+                  <span class="social-value">Do-Santos SASSE</span>
+                </div>
+              </a>
+              
+              <a href="https://www.facebook.com/profile.php?id=61581076748461" target="_blank" rel="noopener noreferrer" class="social-link">
+                <svg class="social-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                <div class="social-text">
+                  <span class="social-label">Facebook</span>
+                  <span class="social-value">Do-Santos SASSE</span>
+                </div>
+              </a>
+
+              <a href="https://wa.me/22953969489" target="_blank" rel="noopener noreferrer" class="social-link">
+                <svg class="social-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                <div class="social-text">
+                  <span class="social-label">WhatsApp</span>
+                  <span class="social-value">+229 53 96 94 89</span>
+                </div>
+              </a>
+            </div>
+          </div>
+          
+          <form id="contact-form" action="https://formspree.io/f/mnjenool" method="POST" class="contact-form glass-card reveal" style="transition-delay: 200ms;">
+            <div class="form-group">
+              <label for="name">ID / Nom</label>
+              <input type="text" id="name" name="name" placeholder="Votre nom" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Adresse de retour</label>
+              <input type="email" id="email" name="_replyto" placeholder="email@domaine.com" required>
+            </div>
+            <div class="form-group">
+              <label for="message">Payload / Message</label>
+              <textarea id="message" name="message" placeholder="Votre message..." required></textarea>
+            </div>
+            <button type="submit" id="submit-btn" class="btn btn-primary" style="justify-content: center; width: 100%; margin-top: 1rem;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              <span id="btn-text">Exécuter Payload</span>
+            </button>
+
+            <!-- Success message (hidden by default) -->
+            <div id="form-success" style="display:none; margin-top: 1.5rem; padding: 1.2rem 1.5rem; border-radius: 12px; border: 1px solid rgba(34,211,238,0.4); background: rgba(34,211,238,0.06); text-align: center;">
+              <p style="color: var(--cyan-accent); font-family: var(--font-code); font-size: 0.95rem; margin: 0;">
+                [+] Message transmis avec succès.<br>
+                <span style="color: var(--text-muted); font-size: 0.85rem;">Je vous répondrai dans les plus brefs délais.</span>
+              </p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>System Online // Coded by SASSE Do-Santos</p>
+    </div>
+  </footer>
+
+  <script>
+    /* ==========================================================================
+       Form AJAX Submission
+       ========================================================================== */
+    const contactForm = document.getElementById('contact-form');
+    if (contactForm) {
+      contactForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const btn     = document.getElementById('submit-btn');
+        const btnText = document.getElementById('btn-text');
+        const success = document.getElementById('form-success');
+
+        // Loading state
+        btn.disabled = true;
+        btnText.textContent = 'Transmission en cours...';
+
+        try {
+          const response = await fetch(contactForm.action, {
+            method: 'POST',
+            body: new FormData(contactForm),
+            headers: { 'Accept': 'application/json' }
+          });
+
+          if (response.ok) {
+            // Show success, hide form fields
+            contactForm.querySelectorAll('.form-group').forEach(el => el.style.display = 'none');
+            btn.style.display = 'none';
+            success.style.display = 'block';
+            contactForm.reset();
+          } else {
+            btnText.textContent = 'Erreur — Réessayez';
+            btn.disabled = false;
+          }
+        } catch (err) {
+          btnText.textContent = 'Erreur réseau — Réessayez';
+          btn.disabled = false;
+        }
+      });
+    }
+
+    /* ==========================================================================
+       Protection — Disable Right-Click & DevTools shortcuts
+       ========================================================================== */
+    // Block right-click
+    document.addEventListener('contextmenu', e => e.preventDefault());
+
+    // Block Ctrl+U (view-source), Ctrl+Shift+I/J/C (devtools), F12
+    document.addEventListener('keydown', e => {
+      if (
+        e.key === 'F12' ||
+        (e.ctrlKey && e.key === 'u') ||
+        (e.ctrlKey && e.key === 'U') ||
+        (e.ctrlKey && e.shiftKey && ['i','I','j','J','c','C'].includes(e.key))
+      ) {
+        e.preventDefault();
+        return false;
+      }
+    });
+
+    /* ==========================================================================
+       Terminal Animation
+       ========================================================================== */
+    const terminalLines = [
+      { text: "┌──(root㉿sasse-dosantos)-[~]", class: "t-prompt" },
+      { text: "└─$ whoami", class: "t-cmd", prefix: "└─$ ", type: true },
+      { text: "Security Expert | Offensive Infrastructure", class: "t-hl" },
+      { text: "", class: "" },
+      { text: "└─$ cat skills.txt", class: "t-cmd", prefix: "└─$ ", type: true },
+      { text: "OS     Kali Linux, Parrot, Windows Server", class: "t-out" },
+      { text: "Tools  Burp Suite, Nmap, Metasploit, SQLmap", class: "t-hl" },
+      { text: "Lang   Python", class: "t-out" },
+      { text: "", class: "" },
+      { text: "└─$ ls machines/", class: "t-cmd", prefix: "└─$ ", type: true },
+      { text: "mr-robot.ova  dc-1.ova  dc-2.ova", class: "t-out" },
+      { text: "kioptrix-1.ova  kioptrix-2.ova  dc-3.ova", class: "t-out" },
+      { text: "└─$ _", class: "t-prompt", blinking: true }
+    ];
+
+    async function initTerminal() {
+      const body = document.getElementById('term-body');
+      if (!body) return;
+      body.innerHTML = '';
+      
+      const typeText = async (el, txt, speed = 40) => {
+        for (let i = 0; i < txt.length; i++) {
+          el.innerHTML += txt.charAt(i);
+          await new Promise(r => setTimeout(r, speed));
+        }
+      };
+      
+      for (const line of terminalLines) {
+        const span = document.createElement('span');
+        span.className = `t-line ${line.class}`;
+        
+        if (line.blinking) {
+          span.innerHTML = line.text.replace('_', '<span class="t-cursor"></span>');
+          body.appendChild(span);
+          break;
+        }
+        
+        body.appendChild(span);
+        
+        if (line.type) {
+          span.innerHTML = `<span class="t-prompt">${line.prefix}</span>`;
+          const cmdText = line.text.replace(line.prefix, '');
+          await typeText(span, cmdText);
+          await new Promise(r => setTimeout(r, 400));
+        } else {
+          span.innerHTML = line.text;
+          await new Promise(r => setTimeout(r, 150));
+        }
+      }
+    }
+
+    /* ==========================================================================
+       Canvas — Offensive Tools Floating Background
+       ========================================================================== */
+    function initCanvas() {
+      const canvas = document.getElementById('networkCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      let W = canvas.width  = window.innerWidth;
+      let H = canvas.height = window.innerHeight;
+      window.addEventListener('resize', () => {
+        W = canvas.width  = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+        spawnAll();
+      });
+
+      // ── Pool of offensive content ──────────────────────────────────────────
+      const ITEMS = [
+        // Tools
+        'nmap', 'metasploit', 'burpsuite', 'sqlmap', 'hydra', 'nikto',
+        'hashcat', 'john', 'netcat', 'mimikatz', 'bloodhound', 'aircrack-ng',
+        'crackmapexec', 'gobuster', 'ffuf', 'wfuzz', 'impacket', 'responder',
+        'wireshark', 'tcpdump', 'volatility', 'ghidra', 'ida-pro',
+        // Commands
+        'nmap -sS -sV -sC --script=vuln',
+        'sqlmap --dbs --level=5',
+        'hydra -l admin -P rockyou.txt ssh',
+        'msfconsole -q',
+        './exploit.py 10.10.14.2 4444',
+        'python3 -m http.server 80',
+        'nc -lvnp 4444',
+        'searchsploit apache 2.4',
+        'enum4linux -a 10.0.0.1',
+        'dirsearch -u http://target.com',
+        "john --wordlist=rockyou.txt hash.txt",
+        'hashcat -m 0 hash.txt rockyou.txt',
+        'gobuster dir -u http://target -w /usr/share/wordlists/common.txt',
+        // CVEs
+        'CVE-2021-44228', 'CVE-2017-0144', 'CVE-2019-0708',
+        'CVE-2021-3156',  'CVE-2020-1472', 'CVE-2022-0847',
+        'CVE-2021-41773', 'CVE-2014-0160',
+        // Results / output
+        '[+] SQLi Found!', '[+] Shell obtained', '[*] Scanning ports...',
+        '[+] Hash cracked: admin123', 'root@kali:~#',
+        '[*] Starting listener...', '[+] RCE confirmed',
+        'ACCESS GRANTED', 'PRIVILEGE ESCALATED',
+        '[*] Enumerating shares...', '[+] Credential dumped',
+        // IPs / ports
+        '10.10.14.2:4444', '192.168.1.0/24', '0.0.0.0:8080',
+        '127.0.0.1:3306',  '10.0.0.1:445',
+        // Hex / shellcode style
+        '\\x90\\x90\\x90\\x90', '0x41414141', '0xdeadbeef',
+        'AAAAAAAAAAAAAAAA',
+      ];
+
+      const RED  = [255, 59,  59 ];
+      const CYAN = [34,  211, 238];
+
+      class FloatItem {
+        constructor() { this.init(true); }
+
+        init(randomY = false) {
+          this.text  = ITEMS[Math.floor(Math.random() * ITEMS.length)];
+          this.size  = Math.random() * 7 + 9;          // 9–16px
+          this.depth = Math.random();                    // 0 = far, 1 = close
+          this.alpha = 0.04 + this.depth * 0.18;        // far=dim, close=brighter
+          this.speed = 0.18 + this.depth * 0.45;        // far=slow, close=faster
+          this.dir   = Math.random() > 0.5 ? 1 : -1;   // left or right drift
+
+          // Color: close items more likely cyan, far items red
+          this.color = (this.depth > 0.7 && Math.random() > 0.5) ? CYAN : RED;
+
+          // Start position
+          this.y = randomY
+            ? Math.random() * H
+            : (this.dir === 1 ? -100 : W + 100);
+          this.x = this.dir === 1
+            ? -(ctx.measureText(this.text).width + 20)
+            : W + 20;
+
+          // Slight vertical drift
+          this.vy = (Math.random() - 0.5) * 0.12;
+        }
+
+        update() {
+          this.x += this.speed * this.dir;
+          this.y += this.vy;
+          const textW = this.size * this.text.length * 0.6;
+          if (this.dir === 1  && this.x > W + textW + 20) this.init();
+          if (this.dir === -1 && this.x < -(textW + 20))  this.init();
+          if (this.y < -20 || this.y > H + 20) this.vy *= -1;
+        }
+
+        draw() {
+          const [r, g, b] = this.color;
+          ctx.font = `${this.size}px "JetBrains Mono", monospace`;
+          ctx.fillStyle = `rgba(${r},${g},${b},${this.alpha.toFixed(3)})`;
+          ctx.fillText(this.text, this.x, this.y);
+        }
+      }
+
+      let items = [];
+      function spawnAll() {
+        const count = Math.min(Math.floor((W * H) / 28000), 55);
+        items = Array.from({ length: count }, () => new FloatItem());
+      }
+      spawnAll();
+
+      // ── Subtle scanline overlay ─────────────────────────────────────────────
+      let scanY = 0;
+
+      function animate() {
+        ctx.clearRect(0, 0, W, H);
+
+        // Draw all floating items
+        items.forEach(item => { item.update(); item.draw(); });
+
+        // Scanline sweep — very subtle
+        scanY = (scanY + 0.4) % H;
+        const sg = ctx.createLinearGradient(0, scanY - 40, 0, scanY + 2);
+        sg.addColorStop(0,   'rgba(255,59,59,0)');
+        sg.addColorStop(1,   'rgba(255,59,59,0.07)');
+        ctx.fillStyle = sg;
+        ctx.fillRect(0, scanY - 40, W, 42);
+
+        ctx.beginPath();
+        ctx.moveTo(0, scanY);
+        ctx.lineTo(W, scanY);
+        ctx.strokeStyle = 'rgba(255,59,59,0.2)';
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+    }
+
+    /* ==========================================================================
+       Scroll Animations & Navbar
+       ========================================================================== */
+    function initScrollEffects() {
+      const reveals = document.querySelectorAll('.reveal');
+      const navbar = document.getElementById('navbar');
+      
+      const revealOnScroll = () => {
+        const windowHeight = window.innerHeight;
+        const elementVisible = 100;
+        
+        reveals.forEach(reveal => {
+          const elementTop = reveal.getBoundingClientRect().top;
+          if (elementTop < windowHeight - elementVisible) {
+            reveal.classList.add('active');
+          }
+        });
+        
+        if (window.scrollY > 50) {
+          navbar.style.background = 'rgba(10, 10, 15, 0.95)';
+          navbar.style.boxShadow = '0 10px 30px -10px rgba(0, 0, 0, 0.5)';
+        } else {
+          navbar.style.background = 'rgba(10, 10, 15, 0.8)';
+          navbar.style.boxShadow = 'none';
+        }
+      };
+      
+      window.addEventListener('scroll', revealOnScroll);
+      revealOnScroll(); // Trigger on load
+    }
+
+    /* Mobile Menu Toggle */
+    function initMobileMenu() {
+      const navToggle = document.getElementById('navToggle');
+      const linksContainer = document.querySelector('.nav-links');
+      
+      if (navToggle && linksContainer) {
+        navToggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          navToggle.classList.toggle('open');
+          linksContainer.classList.toggle('active');
+        });
+        
+        // Close when clicking a link
+        linksContainer.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => {
+            navToggle.classList.remove('open');
+            linksContainer.classList.remove('active');
+          });
+        });
+
+        // Close when clicking outside
+        document.addEventListener('click', (e) => {
+          if (!navToggle.contains(e.target) && !linksContainer.contains(e.target)) {
+            navToggle.classList.remove('open');
+            linksContainer.classList.remove('active');
+          }
+        });
+      }
+    }
+
+    /* Init all */
+    document.addEventListener('DOMContentLoaded', () => {
+      initTerminal();
+      initCanvas();
+      initScrollEffects();
+      initMobileMenu();
+    });
+  </script>
+</body>
+</html>
